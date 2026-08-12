@@ -1,0 +1,110 @@
+@import "../../assets/sass/variables.scss";
+
+/* Brand Style */
+.htmega-brand {
+    &-item {
+        display: flex;
+        & div,
+        & a {
+            position: relative;
+            z-index: 1;
+
+            display: flex;
+            overflow: hidden;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            transition: all 0.3s ease 0s;
+        }
+        & img {
+            max-width: 100%;
+            height: auto;
+
+            transition: all 0.3s ease 0s;
+
+            object-fit: contain;
+        }
+    }
+
+    // Style One
+    &-1 {
+        gap: 30px;
+        & .htmega-brand-item {
+            & div,
+            & a {
+                padding: 30px;
+
+                background-color: $white;
+                box-shadow: 0 0 10px rgba($black, 0.15);
+                &:hover {
+                    box-shadow: 0 5px 15px rgba($black, 0.15);
+                }
+            }
+        }
+    }
+
+    // Style Two
+    &-2 {
+        gap: 30px;
+        & .htmega-brand-item {
+            & div,
+            & a {
+                padding: 30px;
+
+                border-radius: 5px;
+                background-color: rgba($white, 0.1);
+                &:hover {
+                    background-color: rgba($white, 0.15);
+                }
+            }
+        }
+    }
+
+    // Style Three
+    &-3 {
+        gap: 30px;
+        & .htmega-brand-item {
+            & div,
+            & a {
+                padding: 50px 40px;
+
+                border-radius: 100px;
+                &:hover {
+                    box-shadow: 0 0 15px 0 rgba($black, 0.15);
+                }
+            }
+        }
+    }
+
+    // Style Four
+    &-4 {
+        gap: 20;
+        & .htmega-brand-item {
+            & div,
+            & a {
+                padding: 60px 30px;
+
+                border: 1px solid #EEEEEE;
+            }
+        }
+    }
+
+    // Style Five
+    &-5 {
+        gap: 30;
+        & .htmega-brand-item {
+            & div,
+            & a {
+                padding: 60px 30px;
+
+                border-radius: 15px;
+                background-image: linear-gradient(180deg, #7AB4FA 0%, #3578FA 100%);
+                &:hover {
+                    background-image: linear-gradient(180deg, #3578FA 0%, #7AB4FA 100%);
+                }
+            }
+        }
+    }
+}

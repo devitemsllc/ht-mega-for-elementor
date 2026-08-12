@@ -1,0 +1,429 @@
+@import "../../assets/sass/variables.scss";
+
+/* Brand Style */
+.htmega-accordion {
+    display: flex;
+    flex-direction: column;
+    & [data-type="htmega/accordion-card"] {
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    & .htmega-accordion-card {
+        display: flex;
+        overflow: hidden;
+        flex-direction: column;
+
+        transition: all 0.3s ease 0s;
+        &-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+
+            cursor: pointer;
+            transition: all 0.3s ease 0s;
+
+            gap: 15px;
+        }
+        &-title {
+            flex: 1 0;
+            order: 2;
+
+            margin: 0 !important;
+            padding: 0;
+
+            transition: all 0.3s ease 0s;
+        }
+        &-indicator {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: all 0.3s ease 0s;
+            & span {
+                font-size: 20px;
+
+                width: auto;
+                height: auto;
+
+                transition: none;
+                &.active {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+
+                    transform: translateX(-50%) translateY(-50%);
+
+                    opacity: 0;
+                }
+                &::before {
+                    transition: none;
+                }
+            }
+        }
+        &-body {
+            &-inner {
+                transition: all 0.3s ease 0s;
+                & p {
+                    &:first-child {
+                        margin-top: 0;
+                    }
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+        & :where(.wp-block-columns):last-child {
+            margin: 0;
+        }
+
+        // Active Card
+        &-active {
+            & .htmega-accordion-card {
+                &-indicator {
+                    & span {
+                        opacity: 0;
+                        &.active {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-indicator {
+        &-left {
+            & .htmega-accordion-card {
+                &-indicator {
+                    order: 1;
+                }
+            }
+        }
+        &-right {
+            & .htmega-accordion-card {
+                &-indicator {
+                    order: 12;
+                }
+            }
+        }
+    }
+    &-separator {
+        & .htmega-accordion-card {
+            &-body {
+                &-inner {
+                    border-top: 1px solid #EEEEEE;
+                }
+            }
+        }
+    }
+
+    // Style One
+    &-1 {
+        gap: 15px;
+        & > .block-editor-inner-blocks {
+            & > .block-editor-block-list__layout {
+                gap: 15px;
+            }
+        }
+        & .htmega-accordion {
+            &-card {
+                border-radius: 5px;
+                background-color: $white;
+                &-header {
+                    padding: 15px 15px 15px 25px;
+                }
+                &-title {
+                    font-size: 16px;
+                    font-weight: 500;
+
+                    color: #171717;
+
+                    & .components-text-control__input[type="text"] {
+                        font-size: 16px;
+                        font-weight: 500;
+
+                        color: #171717;
+                    }
+                }
+                &-indicator {
+                    width: 40px;
+                    height: 40px;
+
+                    color: #171717;
+                    border-radius: 50%;
+                    background-color: #F7F7F7;
+                }
+                &-body {
+                    &-inner {
+                        font-size: 16px;
+
+                        padding: 25px;
+
+                        border-top: 1px solid #EEEEEE;
+                    }
+                }
+                &-active {
+                    background-color: #344CF4;
+                    & .htmega-accordion {
+                        &-card {
+                            &-title {
+                                color: $white;
+
+                                & .components-text-control__input[type="text"] {
+                                    color: $white;
+                                }
+                            }
+                            &-indicator {
+                                color: $white;
+                                background-color: rgba($white, 0.15);
+                            }
+                            &-body {
+                                &-inner {
+                                    color: $white;
+                                    border-top-color: rgba($white, 0.15);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Two
+    &-2 {
+        gap: 15px;
+        & > .block-editor-inner-blocks {
+            & > .block-editor-block-list__layout {
+                gap: 15px;
+            }
+        }
+        & .htmega-accordion {
+            &-card {
+                border: 1px solid #F4F4F4;
+                border-radius: 5px;
+                background-color: $white;
+                &-header {
+                    padding: 20px 25px;
+
+                    background-color: #F4F4F4;
+                }
+                &-title {
+                    font-size: 16px;
+                    font-weight: 500;
+
+                    color: #171717;
+
+                    & .components-text-control__input[type="text"] {
+                        font-size: 16px;
+                        font-weight: 500;
+
+                        color: #171717;
+                    }
+                }
+                &-indicator {
+                    color: #171717;
+                }
+                &-body {
+                    &-inner {
+                        font-size: 16px;
+
+                        padding: 25px;
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Three
+    &-3 {
+        gap: 15px;
+        & > .block-editor-inner-blocks {
+            & > .block-editor-block-list__layout {
+                gap: 15px;
+            }
+        }
+        & .htmega-accordion {
+            &-card {
+                &-header {
+                    padding: 5px 25px 5px 5px;
+
+                    border-radius: 100px;
+                    background-color: #F4F4F4;
+                }
+                &-title {
+                    font-size: 16px;
+                    font-weight: 500;
+
+                    color: #171717;
+
+                    & .components-text-control__input[type="text"] {
+                        font-size: 16px;
+                        font-weight: 500;
+
+                        color: #171717;
+                    }
+                }
+                &-indicator {
+                    width: 50px;
+                    height: 50px;
+
+                    color: #171717;
+                    border-radius: 50%;
+                    background-color: $white;
+                }
+                &-body {
+                    &-inner {
+                        font-size: 16px;
+
+                        padding: 25px 25px 10px;
+                    }
+                }
+                &-active {
+                    & .htmega-accordion {
+                        &-card {
+                            &-header {
+                                background-image: linear-gradient(70deg, #3A42EF 0%, #6A06DA 99%);
+                            }
+                            &-title {
+                                color: $white;
+
+                                & .components-text-control__input[type="text"] {
+                                    color: $white;
+                                }
+                            }
+                            &-indicator {
+                                color: $white;
+                                background-color: rgba($white, 0.15);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Four
+    &-4 {
+        gap: 15px;
+        & > .block-editor-inner-blocks {
+            & > .block-editor-block-list__layout {
+                gap: 15px;
+            }
+        }
+        & .htmega-accordion {
+            &-card {
+                border: 1px solid #D7D7D7;
+                border-radius: 5px;
+                background-color: $white;
+                &-header {
+                    padding: 20px 25px;
+                }
+                &-title {
+                    font-size: 16px;
+                    font-weight: 500;
+
+                    color: #171717;
+
+                    & .components-text-control__input[type="text"] {
+                        font-size: 16px;
+                        font-weight: 500;
+
+                        color: #171717;
+                    }
+                }
+                &-indicator {
+                    color: #171717;
+                }
+                &-body {
+                    &-inner {
+                        font-size: 16px;
+
+                        padding: 25px;
+
+                        border-top: 1px solid #D7D7D7;
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Five
+    &-5 {
+        gap: 15px;
+        & > .block-editor-inner-blocks {
+            & > .block-editor-block-list__layout {
+                gap: 15px;
+            }
+        }
+        & .htmega-accordion {
+            &-card {
+                border-radius: 5px;
+                background-image: linear-gradient(350deg, $white, $white);
+                box-shadow: 0 0 15px 0.2px rgba($black, 0);
+                &-header {
+                    padding: 0 0 0 25px;
+                }
+                &-title {
+                    font-size: 16px;
+                    font-weight: 500;
+
+                    color: #171717;
+
+                    & .components-text-control__input[type="text"] {
+                        font-size: 16px;
+                        font-weight: 500;
+
+                        color: #171717;
+                    }
+                }
+                &-indicator {
+                    width: 60px;
+                    height: 60px;
+                    padding-left: 5px;
+
+                    color: $white;
+                    border-radius: 5px;
+                    background-image: linear-gradient(350deg, #3E3EEE, #3E3EEE);
+
+                    clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 25% 100%, 0% 50%);
+                }
+                &-body {
+                    &-inner {
+                        font-size: 16px;
+
+                        padding: 25px;
+
+                        border-top: 1px solid rgba($white, 0.25);
+                    }
+                }
+                &-active {
+                    background-image: linear-gradient(350deg, #6709DB, #3E3EEE);
+                    & .htmega-accordion {
+                        &-card {
+                            &-title {
+                                color: $white;
+
+                                & .components-text-control__input[type="text"] {
+                                    color: $white;
+                                }
+                            }
+                            &-indicator {
+                                color: $white;
+                                background-color: rgba($white, 0.15);
+                            }
+                            &-body {
+                                &-inner {
+                                    color: $white;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

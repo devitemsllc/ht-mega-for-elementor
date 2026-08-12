@@ -1,0 +1,52 @@
+/* Import Google Fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&display=swap'); */
+
+/* Global styles */
+:root {
+    /* --font-primary: 'Readex Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
+    --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+/* Base styles */
+#htmegaopt-admin-panel {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-regular);
+}
+
+/* Typography */
+.htmega-header-title {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Buttons */
+.el-button {
+    font-family: var(--font-primary) !important;
+    font-weight: var(--font-weight-medium) !important;
+}
+
+
+
+
+
+*,
+*::before,
+*::after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+#htmegaopt-admin-panel li {
+    margin-bottom: 0;
+}
+
+#htmegaopt-admin-panel a:focus {
+    box-shadow: none;
+    outline: none;
+}
+

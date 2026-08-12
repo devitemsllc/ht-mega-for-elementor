@@ -1,0 +1,33 @@
+# Copy of .distignore, with source-file exclusions removed — the public
+# source repo needs src/, package.json, and build configs that .distignore
+# strips out for the WP.org SVN release. Keep this in sync with .distignore:
+# only remove lines here when a new source/build-config path is added there.
+
+# Common
+.DS_Store
+Thumbs.db
+.distignore
+.editorconfig
+.idea
+.vscode/*
+AGENTS.md
+.claude
+CLAUDE.md
+.claude/
+.agents/
+skills-lock.json
+
+# GitHub files
+.git
+.github
+
+# Dev files
+admin/include/settings-panel/node_modules
+htmega-notice.json
+blueprint/
+ready-templates-json/
+docs/
+node_modules/
+
+# htmega-blocks dev files (2026 collection)
+htmega-blocks/node_modules

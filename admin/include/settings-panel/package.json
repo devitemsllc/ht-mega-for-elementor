@@ -1,0 +1,32 @@
+{
+  "name": "htmega-options",
+  "version": "1.0.0",
+  "description": "A WordPress Vue.js HTMega Options panel",
+  "author": "Zenaul Islam <zenaulislam.cse@gmail.com>",
+  "license": "GPLv2",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite build --watch",
+    "release": "npm run build && PLUGIN_ROOT='/Users/madhusudan/PHP_Apps/htmega/wp-content/plugins/ht-mega-for-elementor' && DEST='/Users/madhusudan/Drive_A/plugin-files/htmega/free-version/ht-mega-for-elementor' && echo \"Release: syncing $PLUGIN_ROOT -> $DEST\" && mkdir -p \"$DEST\" && rsync -a --delete --exclude-from=\"$PLUGIN_ROOT/.distignore\" --prune-empty-dirs \"$PLUGIN_ROOT/\" \"$DEST/\" && find \"$DEST\" -name '.DS_Store' -delete && echo '' && echo \"✓ Release copy ready at $DEST\" && du -sh \"$DEST\" && find \"$DEST\" -type f | wc -l | awk '{print $1 \" files\"}'",
+    "release:zip": "npm run release && (cd '/Users/madhusudan/Drive_A/plugin-files/htmega/free-version' && rm -f ht-mega-for-elementor.zip && zip -rq ht-mega-for-elementor.zip ht-mega-for-elementor -x '*.DS_Store') && echo '✓ ht-mega-for-elementor.zip created' && ls -lh '/Users/madhusudan/Drive_A/plugin-files/htmega/free-version/ht-mega-for-elementor.zip'",
+    "release:pro": "mkdir -p '/Users/madhusudan/Drive_A/plugin-files/htmega/pro/htmega-pro' && rsync -a --delete --exclude='.*' --prune-empty-dirs '/Users/madhusudan/PHP_Apps/htmega/wp-content/plugins/htmega-pro/' '/Users/madhusudan/Drive_A/plugin-files/htmega/pro/htmega-pro/' && find '/Users/madhusudan/Drive_A/plugin-files/htmega/pro/htmega-pro' -name '.DS_Store' -delete && (cd '/Users/madhusudan/Drive_A/plugin-files/htmega/pro' && rm -f htmega-pro.zip && zip -rq htmega-pro.zip htmega-pro -x '*.DS_Store') && echo '' && echo '✓ htmega-pro.zip created' && ls -lh '/Users/madhusudan/Drive_A/plugin-files/htmega/pro/htmega-pro.zip'",
+    "git-publish": "PLUGIN_ROOT='/Users/madhusudan/PHP_Apps/htmega/wp-content/plugins/ht-mega-for-elementor' && MIRROR_DIR=$(mktemp -d) && VERSION=$(grep -m1 \"Version:\" \"$PLUGIN_ROOT/htmega_addons_elementor.php\" | sed -E 's/.*Version:[[:space:]]*([0-9.]+).*/\\1/') && TAG=\"v$VERSION\" && echo \"Publishing $TAG to github.com/devitemsllc/ht-mega-for-elementor ...\" && rsync -a --delete --exclude-from=\"$PLUGIN_ROOT/.mirrorignore\" --prune-empty-dirs \"$PLUGIN_ROOT/\" \"$MIRROR_DIR/\" && cd \"$MIRROR_DIR\" && git init -q && git checkout -q -b main && git add -A && git commit -q -m \"Release $TAG\" && git tag -f \"$TAG\" && git remote add public https://github.com/devitemsllc/ht-mega-for-elementor.git && git push public main --force && git push public \"$TAG\" --force && cd - > /dev/null && rm -rf \"$MIRROR_DIR\" && echo \"✓ Published $TAG to public repo\""
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.5.0",
+    "element-plus": "^2.9.2",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "rollup-plugin-copy": "^3.4.0",
+    "sass": "^1.66.1",
+    "vite": "^6.0.3"
+  }
+}

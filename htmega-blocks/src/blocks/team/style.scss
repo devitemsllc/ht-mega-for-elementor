@@ -1,0 +1,509 @@
+@import "../../assets/sass/variables.scss";
+
+/* Team Style */
+.htmega-team {
+    position: relative;
+
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+
+    transition: all 0.3s ease 0s;
+    & .htmega-team {
+        &-thumbnail {
+            display: flex;
+            overflow: hidden;
+
+            transition: all 0.3s ease 0s;
+            & img {
+                width: 100%;
+                height: auto;
+
+                transition: all 0.3s ease 0s;
+            }
+        }
+        &-name {
+            font-size: 20px;
+            font-weight: 700;
+
+            margin-top: 0;
+            margin-bottom: 5px;
+
+            color: #232323;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        &-designation {
+            font-size: 14px;
+            font-weight: 400;
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: #656565;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        &-bio {
+            font-size: 14px;
+            line-height: 1.75;
+
+            margin-top: 0;
+            margin-bottom: 15px;
+
+            color: #656565;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        &-social {
+            display: flex;
+            flex-wrap: wrap;
+
+            margin: 0;
+            padding: 0;
+
+            list-style: none;
+
+            gap: 10px;
+            & li {
+                & a {
+                    & span {
+                        font-family: "FontAwesome";
+                    };
+                }
+            }
+        }
+    }
+
+    // Style One
+    &-1 {
+        & .htmega-team {
+            &-content {
+                position: relative;
+
+                overflow: hidden;
+
+                padding: 25px 20px;
+
+                text-align: center;
+
+                border: 1px solid #E5E5E5;
+                border-top: 0;
+                background-color: $white;
+            }
+            &-name {
+                color: #18012C;
+            }
+            &-social {
+                position: absolute;
+                z-index: 2;
+                top: 100%;
+                left: 0;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 100%;
+                height: 100%;
+                padding: 20px;
+
+                transition: all 0.3s ease-in-out 0s;
+
+                background-color: transparent;
+                background-image: linear-gradient(280deg, #FCC5FF 0%, #8D73FF 100%);
+
+                gap: 10px;
+                & li {
+                    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                    transform: scale(0);
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        width: 38px;
+                        height: 38px;
+
+                        transition: all 0.3s ease 0s;
+                        text-decoration: none;
+
+                        color: $white;
+                        border: 2px solid $white;
+                        border-radius: 50%;
+                        background-color: transparent;
+                        & span {
+                            font-size: 16px;
+                        }
+                        &:hover {
+                            color: #18012C;
+                            background-color: $white;
+                        }
+                    }
+                }
+            }
+        }
+        &:hover {
+            & .htmega-team {
+                &-thumbnail {
+                    & img {
+                        transform: scale(1.2) rotate(10deg);
+                    }
+                }
+                &-social {
+                    top: 0;
+                    & li {
+                        transform: scale(1);
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Two
+    &-2 {
+        & .htmega-team {
+            &-thumbnail {
+                margin-bottom: 30px;
+
+                border-radius: 10px;
+            }
+            &-content {
+                position: absolute;
+                right: 30px;
+                bottom: 0;
+                left: 30px;
+
+                display: flex;
+                visibility: hidden;
+                overflow: hidden;
+                align-items: center;
+                justify-content: space-between;
+
+                padding: 30px;
+
+                transition: all 0.5s ease-in-out 0s;
+                transform: translate(265px, 145px) rotate(45deg);
+
+                opacity: 0;
+                border-radius: 8px;
+                background-color: transparent;
+                background-image: linear-gradient(220deg, #FF9966 0%, #FF5E62 100%);
+                &-inner {
+                    flex: 1 0;
+                }
+            }
+            &-name,
+            &-designation,
+            &-bio {
+                color: $white;
+            }
+            &-social {
+                flex: 0 0;
+
+                gap: 10px;
+                & li {
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        width: 38px;
+                        height: 38px;
+
+                        transition: all 0.3s ease 0s;
+                        text-decoration: none;
+
+                        color: $black;
+                        border-radius: 50%;
+                        background-color: $white;
+                        box-shadow: 0 0 0 5px rgba($white, 0.5);
+                        & span {
+                            font-size: 16px;
+                        }
+                        &:hover {
+                            box-shadow: 0 0 0 7px rgba($white, 0.35);
+                        }
+                    }
+                }
+            }
+        }
+        &:hover {
+            & .htmega-team {
+                &-content {
+                    visibility: visible;
+
+                    transform: translate(0px, 0px) rotate(0deg);
+
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    // Style Three
+    &-3 {
+        box-shadow: 0 10px 35px 0 rgba($black, 0.1);
+        & .htmega-team {
+            &-content {
+                position: absolute;
+                right: 15px;
+                bottom: 0;
+                left: 15px;
+
+                overflow: hidden;
+
+                padding: 25px 20px;
+
+                text-align: center;
+
+                background-color: $white;
+            }
+            &-name {
+                color: #18012C;
+            }
+            &-designation {
+                color: #1F69FF;
+            }
+            &-social {
+                position: absolute;
+                z-index: 2;
+                top: 100%;
+                left: 0;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 100%;
+                height: 100%;
+                padding: 20px;
+
+                transition: all 0.3s ease-in-out 0s;
+
+                background-color: $white;
+
+                gap: 10px;
+                & li {
+                    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                    transform: scale(0);
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        width: 38px;
+                        height: 38px;
+
+                        transition: all 0.3s ease 0s;
+                        text-decoration: none;
+
+                        color: $black;
+                        border: 1px solid #E2E2E2;
+                        border-radius: 50%;
+                        background-color: transparent;
+                        & span {
+                            font-size: 16px;
+                        }
+                        &:hover {
+                            color: $white;
+                            border-color: #1F69FF;
+                            background-color: #1F69FF;
+                        }
+                    }
+                }
+            }
+        }
+        &:hover {
+            & .htmega-team {
+                &-thumbnail {
+                    & img {
+                        transform: scale(1.2) rotate(10deg);
+                    }
+                }
+                &-social {
+                    top: 0;
+                    & li {
+                        transform: scale(1);
+                    }
+                }
+            }
+        }
+    }
+
+    // Style Four
+    &-4 {
+        border-radius: 500px;
+        & .htmega-team {
+            &-content {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                bottom: 20px;
+                left: 20px;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+
+                padding: 20px;
+
+                transition: all 0.3s ease 0s;
+                text-align: center;
+
+                opacity: 0;
+                border-radius: 500px;
+                background-color: rgba(#041254, 0.8);
+            }
+            &-name,
+            &-designation {
+                transition: all 0.5s ease 0s;
+
+                opacity: 0;
+                color: $white;
+            }
+            &-name {
+                transform: translateX(-100%);
+            }
+            &-designation {
+                transform: translateX(100%);
+            }
+            &-social {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                margin-top: 10px;
+
+                transition: all 0.5s ease 0s;
+                transform: translateY(100%);
+
+                opacity: 0;
+
+                gap: 10px;
+                & li {
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        padding: 3px;
+
+                        transition: all 0.3s ease 0s;
+
+                        color: $white;
+                        & span {
+                            font-size: 16px;
+                        }
+                        &:hover {
+                            color: $white;
+                        }
+                    }
+                }
+            }
+        }
+        &:hover {
+            & .htmega-team {
+                &-content {
+                    opacity: 1;
+                }
+                &-name,
+                &-designation {
+                    transform: translateX(0);
+
+                    opacity: 1;
+                }
+                &-social {
+                    transform: translateY(0);
+
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    // Style Five
+    &-5 {
+        & .htmega-team {
+            &-content {
+                position: absolute;
+                right: 20px;
+                bottom: 20px;
+                left: 0;
+
+                overflow: hidden;
+
+                padding: 20px;
+
+                text-align: center;
+
+                background-color: $white;
+            }
+            &-name {
+                color: #18012C;
+            }
+            &-social {
+                position: absolute;
+                z-index: 2;
+                top: 0;
+                right: calc(100% - 2px);
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 100%;
+                height: 100%;
+                padding: 20px;
+
+                transition: all 0.3s ease-in-out 0s;
+
+                background-color: transparent;
+                background-image: linear-gradient(180deg, #B564D9 0%, #EE609C 100%);
+
+                gap: 10px;
+                & li {
+                    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                    transform: scale(0);
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        width: 38px;
+                        height: 38px;
+
+                        transition: all 0.3s ease 0s;
+                        text-decoration: none;
+
+                        color: $white;
+                        border: 2px solid $white;
+                        border-radius: 50%;
+                        background-color: transparent;
+                        & span {
+                            font-size: 16px;
+                        }
+                        &:hover {
+                            color: #18012C;
+                            background-color: $white;
+                        }
+                    }
+                }
+            }
+        }
+        &:hover {
+            & .htmega-team {
+                &-social {
+                    right: 0;
+                    & li {
+                        transform: scale(1);
+                    }
+                }
+            }
+        }
+    }
+}
