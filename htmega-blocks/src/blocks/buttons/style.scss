@@ -1,0 +1,71 @@
+@import "../../assets/sass/variables.scss";
+
+/* Button Style */
+.htmega-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    &-full-width {
+        & .htmega-button {
+            flex: 1 0;
+
+            width: 100%;
+        }
+    }
+    &-stack {
+        &-desktop {
+            flex-direction: column;
+            &.htmega-buttons {
+                &-flex-start {
+                    align-items: flex-start;
+                }
+                &-center {
+                    align-items: center;
+                }
+                &-flex-end {
+                    align-items: flex-end;
+                }
+            }
+        }
+        &-tablet {
+            @media (max-width: 1024px) {
+                flex-direction: column;
+                &.htmega-buttons {
+                    &-flex-start {
+                        align-items: flex-start;
+                    }
+                    &-center {
+                        align-items: center;
+                    }
+                    &-flex-end {
+                        align-items: flex-end;
+                    }
+                }
+            }
+        }
+        &-mobile-tablet {
+            @media (max-width: 767px) {
+                flex-direction: column;
+                &.htmega-buttons {
+                    &-flex-start {
+                        align-items: flex-start;
+                    }
+                    &-center {
+                        align-items: center;
+                    }
+                    &-flex-end {
+                        align-items: flex-end;
+                    }
+                }
+            }
+        }
+    }
+    &-flex-start {
+        justify-content: flex-start;
+    }
+    &-center {
+        justify-content: center;
+    }
+    &-flex-end {
+        justify-content: flex-end;
+    }
+}

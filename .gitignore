@@ -1,0 +1,12 @@
+# Common
+.DS_Store
+Thumbs.db
+.editorconfig
+.idea
+.vscode/*
+admin/settings-panel/node_modules
+htmega-blocks/node_modules
+node_modules
+package-lock.json
+composer.lock
+yarn-error.log

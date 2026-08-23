@@ -1,0 +1,20 @@
+{
+    "name": "htmega/htmega-blocks",
+    "description": "HtMega blocks for the Gutenberg editor.",
+    "type": "wordpress-plugin",
+    "keywords": [
+        "gutenberg",
+        "htmega",
+        "woocommerce",
+        "blocks"
+    ],
+    "license": "GPL-V2-or-later",
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "HtMegaBlocks\\": "includes/classes/"
+        },
+        "files": ["includes/helper-functions.php"]
+    }
+}

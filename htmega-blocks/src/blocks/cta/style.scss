@@ -1,0 +1,476 @@
+@import "../../assets/sass/variables.scss";
+
+.htmega-cta {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    &-button {
+        transition: all 0.3s ease 0s;
+    }
+    &.htmega-cta {
+        /* Style One */
+        &-1 {
+            gap: 50px;
+            & .htmega-cta {
+                &-sub-title {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    display: block;
+
+                    margin-top: 0;
+                    margin-bottom: 5px;
+
+                    text-transform: uppercase;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-title {
+                    font-size: 48px;
+                    font-weight: bold;
+                    line-height: 1.25;
+
+                    margin-top: 0;
+                    margin-bottom: 30px;
+
+                    color: #282626;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-desc {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.875;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: #282626;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-button-group {
+                    display: flex;
+                    flex-wrap: wrap;
+
+                    gap: 10px;
+                    & .htmega-cta {
+                        &-button {
+                            font-size: 16px;
+                            font-weight: 700;
+                            line-height: 1.25;
+
+                            display: flex;
+
+                            padding: 17px 50px;
+
+                            text-decoration: none;
+                            text-transform: none;
+
+                            color: $white;
+                            border-radius: 6px;
+                            background-color: transparent;
+                            background-repeat: no-repeat;
+                            &-primary {
+                                background-image: linear-gradient(180deg, #F7AA9F 0%, #F8533D 100%);
+                                &:hover {
+                                    background-image: linear-gradient(180deg, #3F3A647D 0%, #3F3A64 100%);
+                                }
+                            }
+                            &-secondary {
+                                color: #505050;
+                                border: 2px solid #505050;
+                                &:hover {
+                                    color: $white;
+                                    border-color: #3F3A64;
+                                    background-color: #3F3A64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        /* Style Two */
+        &-2 {
+            gap: 40px;
+            & .htmega-cta {
+                &-sub-title {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    display: block;
+
+                    margin-top: 0;
+                    margin-bottom: 10px;
+
+                    text-transform: uppercase;
+
+                    color: #AB4EFB;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-title {
+                    font-size: 48px;
+                    font-weight: bold;
+                    line-height: 1.25;
+
+                    margin-top: 0;
+                    margin-bottom: 30px;
+
+                    color: #282626;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-desc {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.875;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: #6B6B6B;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-button-group {
+                    display: flex;
+                    flex-wrap: wrap;
+
+                    gap: 10px;
+                    & .htmega-cta {
+                        &-button {
+                            font-size: 16px;
+                            font-weight: 700;
+                            line-height: 1.25;
+
+                            display: flex;
+
+                            padding: 17px 50px;
+
+                            text-decoration: none;
+                            text-transform: none;
+
+                            color: $white;
+                            border-radius: 100px;
+                            background-color: transparent;
+                            background-repeat: no-repeat;
+                            &-primary {
+                                background-image: linear-gradient(180deg, #D19BFE 0%, #A139FA 100%);
+                                &:hover {
+                                    background-image: linear-gradient(180deg, #3F3A647D 0%, #3F3A64 100%);
+                                }
+                            }
+                            &-secondary {
+                                color: #505050;
+                                border: 2px solid #505050;
+                                &:hover {
+                                    color: $white;
+                                    border-color: #3F3A64;
+                                    background-color: #3F3A64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        /* Style Three */
+        &-3 {
+            padding: 150px 30px;
+
+            text-align: center;
+
+            background-color: #021A48;
+            background-image: url(../../assets/images/call-to-action-style-3-bg.png);
+
+            gap: 40px;
+            & .htmega-cta {
+                &-sub-title {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    display: block;
+
+                    margin-top: 0;
+                    margin-bottom: 15px;
+
+                    text-transform: uppercase;
+
+                    color: $white;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-title {
+                    font-size: 80px;
+                    font-weight: bold;
+                    line-height: 1.25;
+
+                    margin-top: 0;
+                    margin-bottom: 15px;
+
+                    color: #F7CA18;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-desc {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.875;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: #F4F4F4;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-button-group {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+
+                    gap: 10px;
+                    & .htmega-cta {
+                        &-button {
+                            font-size: 16px;
+                            font-weight: 700;
+                            line-height: 1.25;
+
+                            display: flex;
+
+                            padding: 20px 50px;
+
+                            text-decoration: none;
+                            text-transform: uppercase;
+
+                            color: $black;
+                            border-radius: 0;
+                            background-color: transparent;
+                            background-repeat: no-repeat;
+                            &-primary {
+                                background-color: #F7CA18;
+                                &:hover {
+                                    background-color: $white;
+                                }
+                            }
+                            &-secondary {
+                                color: $white;
+                                border: 2px solid $white;
+                                &:hover {
+                                    color: $white;
+                                    border-color: #3F3A64;
+                                    background-color: #3F3A64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        /* Style Four */
+        &-4 {
+            gap: 40px;
+            & .htmega-cta {
+                &-sub-title {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    display: block;
+
+                    margin-top: 0;
+                    margin-bottom: 15px;
+
+                    text-transform: uppercase;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-title {
+                    font-size: 48px;
+                    font-weight: bold;
+                    line-height: 1.25;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: #282626;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-desc {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.875;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: #6B6B6B;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-button-group {
+                    display: flex;
+                    flex-wrap: wrap;
+
+                    gap: 10px;
+                    & .htmega-cta {
+                        &-button {
+                            font-size: 16px;
+                            font-weight: 700;
+                            line-height: 1.25;
+
+                            display: flex;
+
+                            padding: 17px 50px;
+
+                            text-decoration: none;
+                            text-transform: none;
+
+                            color: $white;
+                            border-radius: 0;
+                            background-color: transparent;
+                            background-repeat: no-repeat;
+                            &-primary {
+                                border-bottom-right-radius: 40px;
+                                background-image: linear-gradient(180deg, #93E5B7 0%, #3DC773 100%);
+                                &:hover {
+                                    background-image: linear-gradient(180deg, #3F3A647D 0%, #3F3A64 100%);
+                                }
+                            }
+                            &-secondary {
+                                color: #505050;
+                                border: 2px solid #505050;
+                                &:hover {
+                                    color: $white;
+                                    border-color: #3F3A64;
+                                    background-color: #3F3A64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        /* Style Five */
+        &-5 {
+            flex-direction: row;
+
+            padding: 100px;
+
+            background-color: #953398;
+            background-image: url(../../assets/images/call-to-action-style-5-bg.jpg);
+
+            gap: 40px;
+            & .htmega-cta {
+                &-content {
+                    flex: 1 0;
+                }
+                &-sub-title {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    display: block;
+
+                    margin-top: 0;
+                    margin-bottom: 15px;
+
+                    text-transform: uppercase;
+
+                    color: $white;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-title {
+                    font-size: 48px;
+                    font-weight: bold;
+                    line-height: 1.25;
+
+                    margin-top: 0;
+                    margin-bottom: 15px;
+
+                    color: $white;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-desc {
+                    font-size: 18px;
+                    font-weight: 400;
+                    line-height: 1.875;
+
+                    margin-top: 0;
+                    margin-bottom: 20px;
+
+                    color: $white;
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+                &-button-group {
+                    display: flex;
+                    align-self: center;
+                    flex-wrap: wrap;
+
+                    gap: 10px;
+                    & .htmega-cta {
+                        &-button {
+                            font-size: 16px;
+                            font-weight: 700;
+                            line-height: 1.25;
+
+                            display: flex;
+
+                            padding: 17px 50px;
+
+                            text-decoration: none;
+                            text-transform: none;
+
+                            color: $white;
+                            border-radius: 0;
+                            background-color: transparent;
+                            background-repeat: no-repeat;
+                            &-primary {
+                                border: 3px solid #5C69CA;
+                                border-radius: 100px;
+                                background-color: #0000007A;
+                                &:hover {
+                                    background-color: $black;
+                                }
+                            }
+                            &-secondary {
+                                color: $white;
+                                border: 2px solid $white;
+                                &:hover {
+                                    color: $white;
+                                    border-color: #3F3A64;
+                                    background-color: #3F3A64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
