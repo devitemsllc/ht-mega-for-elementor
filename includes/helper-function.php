@@ -464,9 +464,22 @@ function htmega_ajax_login(){
     check_ajax_referer( 'ajax-login-nonce', 'security' );
     $user_data = array();
     $user_data['user_login'] = !empty( $_POST['username'] ) ? sanitize_text_field( wp_unslash( $_POST['username'] ) ): "";
-    $user_data['user_password'] = !empty( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ): "";
+    // Pass the password exactly as wp-login.php does (wp_signon() reads $_POST['pwd'] as is):
+    // sanitize_text_field() strips tags, %xx sequences and whitespace, and wp_unslash() drops the
+    // slashes core keeps, so the value would no longer match the stored hash.
+    $user_data['user_password'] = ( ! empty( $_POST['password'] ) && is_string( $_POST['password'] ) ) ? $_POST['password'] : ""; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- password, only compared with the stored hash, as core does.
     $user_data['remember'] = true;
     $user_signon = wp_signon( $user_data, false );
+
+    // Accounts registered through this form before this fix were stored with the sanitized
+    // password; let them still log in here with what they typed.
+    if ( is_wp_error( $user_signon ) ) {
+        $legacy_password = sanitize_text_field( wp_unslash( $user_data['user_password'] ) );
+        if ( '' !== $legacy_password && $legacy_password !== $user_data['user_password'] ) {
+            $user_data['user_password'] = $legacy_password;
+            $user_signon = wp_signon( $user_data, false );
+        }
+    }
 
     $messages = !empty( $_POST['messages'] ) ? wp_unslash( $_POST['messages'] ) : ""; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload; sanitize_text_field() would corrupt the JSON structure. Decoded below, and every value is escaped at the point of output (esc_html()).
     if( $messages ){
@@ -515,7 +528,9 @@ function htmega_ajax_register() {
 
     $user_data = array(
         'user_login'    => ! empty( $_POST['reg_name'] ) ? sanitize_text_field( wp_unslash( $_POST['reg_name'] ) ) : "",
-        'user_pass'     => ! empty( $_POST['reg_password'] ) ? sanitize_text_field( wp_unslash( $_POST['reg_password'] ) ) : "",
+        // Hashed in the same form wp-login.php later compares (as core's own user forms do):
+        // sanitize_text_field() would silently change or empty the password.
+        'user_pass'     => ( ! empty( $_POST['reg_password'] ) && is_string( $_POST['reg_password'] ) ) ? $_POST['reg_password'] : "", // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- password, only hashed, as core does.
         'user_email'    => ! empty( $_POST['reg_email'] ) ? sanitize_email( wp_unslash( $_POST['reg_email'] ) ) : "",
         'user_url'      => ! empty( $_POST['reg_website'] ) ? esc_url_raw( wp_unslash( $_POST['reg_website'] ) ) : "",
         'first_name'    => ! empty( $_POST['reg_fname'] ) ? sanitize_text_field( wp_unslash( $_POST['reg_fname'] ) ) : "",
