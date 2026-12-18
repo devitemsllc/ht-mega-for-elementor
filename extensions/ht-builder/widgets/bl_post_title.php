@@ -139,7 +139,9 @@ class Bl_Post_Title_ELement extends Widget_Base {
         if( Elementor::instance()->editor->is_edit_mode() ){
             echo sprintf( '<%1$s class="entry-title">' . esc_html__('Blog Title', 'ht-mega-for-elementor' ). '</%1$s>', esc_attr( $title_tag ) );
         }else{
-            echo sprintf( the_title( '<%1$s class="entry-title">', '</%1$s>', false ), esc_attr( $title_tag ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            // Build the tags first: the post title must not become part of a sprintf() format,
+            // or a "%" in it is read as a conversion ("Sale 100%" is a fatal error on PHP 8).
+            the_title( sprintf( '<%1$s class="entry-title">', esc_attr( $title_tag ) ), sprintf( '</%1$s>', esc_attr( $title_tag ) ) );
         }
 
     }
